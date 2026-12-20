@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano Practice">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Piano Practice</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="menu" class="icon" type="button" aria-label="Sections, trouble spots and settings">☰</button>
+    <h1 id="title">Piano Practice</h1>
+    <label class="field">Part
+      <select id="section"></select>
+    </label>
+    <label class="field">Bars
+      <input id="from" type="number" inputmode="numeric" min="1" value="1">
+      <span>–</span>
+      <input id="to" type="number" inputmode="numeric" min="1" value="1">
+    </label>
+    <button id="mic" class="mic" type="button" aria-label="Microphone">
+      <span class="dot"></span><span id="mic-label">Mic off</span>
+      <span class="meter"><span id="level"></span></span>
+    </button>
+  </header>
+
+  <div id="banner" role="alert" hidden></div>
+
+  <main id="stage">
+    <section id="welcome" hidden>
+      <h2>Piano Practice</h2>
+      <p>Load your song file to start, or try the warm-up first to check the microphone.</p>
+      <div class="row">
+        <button id="welcome-load" class="primary" type="button">Load song file</button>
+        <button id="welcome-warmup" type="button">Try the warm-up</button>
+      </div>
+    </section>
+    <div id="score"></div>
+    <div id="message" aria-live="polite"></div>
+    <div id="keys"></div>
+  </main>
+
+  <footer id="controls">
+    <div class="modes">
+      <button id="listen" type="button" class="mode">Listen</button>
+      <button id="learn" type="button" class="mode">Learn</button>
+      <button id="play" type="button" class="mode">Play along</button>
+    </div>
+    <div class="seg" role="group" aria-label="Hands">
+      <button type="button" data-hands="R">Right</button>
+      <button type="button" data-hands="L">Left</button>
+      <button type="button" data-hands="both">Both</button>
+    </div>
+    <label class="speed">Speed <input id="speed" type="range" min="25" max="100" step="5" value="50"> <output id="speed-out">50%</output></label>
+    <button id="loop" type="button" class="toggle" aria-pressed="false">Loop</button>
+  </footer>
+
+  <aside id="sheet" hidden>
+    <div class="sheet-head">
+      <h2>Practice</h2>
+      <button id="sheet-close" class="icon" type="button" aria-label="Close">✕</button>
+    </div>
+    <h3>Trouble spots</h3>
+    <div id="trouble" class="list"></div>
+    <h3>Parts</h3>
+    <div id="parts" class="list"></div>
+    <h3>Settings</h3>
+    <label class="check"><input id="opt-names" type="checkbox" checked> Note names on the keys</label>
+    <label class="check"><input id="opt-keys" type="checkbox" checked> Show the key strip</label>
+    <label class="line">Checking
+      <select id="opt-level">
+        <option value="easy">Easy: right hand only must be right</option>
+        <option value="normal">Normal: low left-hand notes count loosely</option>
+        <option value="strict">Strict: every note must be heard</option>
+      </select>
+    </label>
+    <label class="line">Full speed <input id="opt-tempo" type="number" inputmode="numeric" min="30" max="240"> beats a minute</label>
+    <div class="row">
+      <button id="mic-test" type="button">Mic test</button>
+      <button id="record" type="button">Record 10 s</button>
+      <span id="mic-test-out"></span>
+    </div>
+    <h3>Song</h3>
+    <div class="row">
+      <button id="load" type="button">Load song file</button>
+      <button id="warmup" type="button">Warm-up</button>
+    </div>
+  </aside>
+
+  <div id="card" hidden>
+    <div class="card">
+      <h2 id="card-title"></h2>
+      <p id="card-text"></p>
+      <div class="row">
+        <button id="card-again" class="primary" type="button">Again</button>
+        <button id="card-slower" type="button">Slower</button>
+        <button id="card-faster" type="button">Faster</button>
+        <button id="card-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<input id="file" type="file" accept=".abc,.txt,text/plain" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.7.3/abcjs-basic-min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
